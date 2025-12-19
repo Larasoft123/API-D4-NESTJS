@@ -1,0 +1,71 @@
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTQ1YjU5YjQyZTg1OTRlOTQxYjdhMTMiLCJlbWFpbCI6InllbGlAZXhhbXBsZS5jb20iLCJuYW1lIjoiWWVsaSIsInJvbGVzIjpbInVzZXIiXSwiaWF0IjoxNzY2MTc2MTY0LCJleHAiOjE3NjYxNzk3NjR9.q-L3aHLNCsNJRf6hEzGvhtKrpMUGi405reXs5wOsWpI
+@repuestoId = 693c7ce255d84d9873cb12b0
+
+### 1. HEALTH CHECK (Público)
+GET {{baseUrl}}/
+Authorization: Bearer {{token}}
+### ---------------------------------------------------------------------------
+### MÓDULO DE USUARIOS (Autenticación)
+### ---------------------------------------------------------------------------
+
+### 2. REGISTRAR USUARIO (Público)
+# Puedes agregar "roles": ["admin"] para crear un administrador
+POST {{baseUrl}}/users/register
+Content-Type: application/json
+
+{
+    "name": "Yeli",
+    "email": "yeli@example.com",
+    "password": "pastica"
+}
+
+### 3. LOGIN (Público)
+# Copia el 'access_token' de la respuesta y pégalo en @token arriba
+POST {{baseUrl}}/users/login
+Content-Type: application/json
+
+{
+    "email": "yeli@example.com",
+    "password": "pastica"
+}
+
+### ---------------------------------------------------------------------------
+### MÓDULO DE REPUESTOS
+### ---------------------------------------------------------------------------
+
+### 4. OBTENER TODOS LOS REPUESTOS (Requiere: Cualquier Rol)
+GET {{baseUrl}}/repuestos
+Authorization: Bearer {{token}}
+
+### 5. CREAR NUEVO REPUESTO (Requiere: Cualquier Rol)
+POST {{baseUrl}}/repuestos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "nombre": "Amortiguador Delantero",
+    "marca": "Toyota",
+    "modelo": "Corolla",
+    "anio": 2020,
+    "precio": 150.00,
+    "foto": "http://example.com/amortiguador.jpg"
+}
+
+### 6. OBTENER REPUESTO POR ID (Requiere: Cualquier Rol)
+GET {{baseUrl}}/repuestos/{{repuestoId}}
+Authorization: Bearer {{token}}
+
+### 7. ACTUALIZAR REPUESTO (Requiere: ADMIN)
+PUT {{baseUrl}}/repuestos/{{repuestoId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "precio": 165.50,
+    "modelo": "Corolla Sport"
+}
+
+### 8. ELIMINAR REPUESTO (Requiere: ADMIN)
+DELETE {{baseUrl}}/repuestos/{{repuestoId}}
+Authorization: Bearer {{token}}

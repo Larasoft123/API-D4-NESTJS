@@ -1,0 +1,77 @@
+Rutas de la API
+
+--------------------------------------------------------------------------------
+CONTROLADOR: USUARIOS (Users)
+--------------------------------------------------------------------------------
+
+1. POST /users/register
+   - Descripción: Registrar un nuevo usuario.
+   - Body (JSON):
+     {
+       "name": "string",
+       "email": "string",
+       "password": "string"
+     }
+   - Respuesta: Objeto del usuario creado.
+
+2. POST /users/login
+   - Descripción: Iniciar sesión de usuario.
+   - Body (JSON):
+     {
+       "email": "string",
+       "password": "string"
+     }
+   - Respuesta: Objeto con el token de acceso (JWT).
+
+--------------------------------------------------------------------------------
+CONTROLADOR: REPUESTOS (Repuestos)
+--------------------------------------------------------------------------------
+
+3. POST /repuestos
+   - Descripción: Crear un nuevo repuesto.
+   - Body (JSON):
+     {
+       "nombre": "string",
+       "marca": "string",
+       "modelo": "string",
+       "anio": number,
+       "precio": number,
+       "foto": "string"
+     }
+   - Respuesta: Objeto del repuesto creado (incluye ID).
+
+4. GET /repuestos
+   - Descripción: Obtener todos los repuestos registrados.
+   - Respuesta: Array de objetos repuesto.
+
+5. GET /repuestos/:id
+   - Descripción: Obtener un repuesto específico por su ID.
+   - Parámetro URL: :id (string)
+   - Respuesta: Objeto del repuesto encontrado.
+
+6. PUT /repuestos/:id
+   - Descripción: Actualizar un repuesto existente.
+   - Parámetro URL: :id (string)
+   - Body (JSON): (Campos opcionales)
+     {
+       "nombre": "string",
+       "marca": "string",
+       "modelo": "string",
+       "anio": number,
+       "precio": number,
+       "foto": "string"
+     }
+   - Respuesta: Objeto del repuesto actualizado.
+
+7. DELETE /repuestos/:id
+   - Descripción: Eliminar un repuesto por su ID.
+   - Parámetro URL: :id (string)
+   - Respuesta: Vacío (200 OK) si se elimina correctamente.
+
+--------------------------------------------------------------------------------
+GENERAL
+--------------------------------------------------------------------------------
+
+8. GET /
+   - Descripción: Health check (verificar estado de la API).
+   - Respuesta: "Hello World!" o mensaje similar.
